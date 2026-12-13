@@ -9,7 +9,7 @@ from pathlib import Path
 def openssl_candidates(platform, env):
     if platform == 'win32':
         base = Path(env.get('ProgramFiles', 'C:/Program Files'))
-        return [base / 'OpenSSL-Win64/bin/openssl.exe', base / 'Git/usr/bin/openssl.exe', Path('C:/Program Files/OpenSSL-Win64/bin/openssl.exe')]
+        return [base / 'OpenSSL/bin/openssl.exe', base / 'OpenSSL-Win64/bin/openssl.exe', base / 'Git/usr/bin/openssl.exe', Path('C:/Program Files/OpenSSL-Win64/bin/openssl.exe')]
     if platform == 'darwin':
         return [Path('/opt/homebrew/opt/openssl@3/bin/openssl'), Path('/usr/local/opt/openssl@3/bin/openssl'), Path('/opt/homebrew/bin/openssl'), Path('/usr/local/bin/openssl')]
     return [Path('/usr/bin/openssl'), Path('/usr/local/bin/openssl')]

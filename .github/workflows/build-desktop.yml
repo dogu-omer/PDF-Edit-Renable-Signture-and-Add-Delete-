@@ -43,12 +43,32 @@ jobs:
         if: runner.os == 'Windows'
         shell: pwsh
         run: |
-          if (!(Test-Path 'C:\Program Files\OpenSSL-Win64\bin\openssl.exe')) { choco install openssl --yes --no-progress; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-          if (!(Test-Path 'C:\Program Files (x86)\Inno Setup 6\ISCC.exe')) { choco install innosetup --yes --no-progress; if ($LASTEXITCODE) { exit $LASTEXITCODE } }
-          $openssl = 'C:\Program Files\OpenSSL-Win64\bin\openssl.exe'
-          if (!(Test-Path $openssl)) { throw 'OpenSSL not found' }
+          $ErrorActionPreference = 'Stop'
+          $candidates = @(
+            "$env:ProgramFiles\OpenSSL\bin\openssl.exe",
+            "$env:ProgramFiles\OpenSSL-Win64\bin\openssl.exe",
+            "$env:ProgramFiles\Git\usr\bin\openssl.exe"
+          )
+          $openssl = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+          if (!$openssl) {
+            choco install openssl --yes --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+            $openssl = $candidates | Where-Object { Test-Path -LiteralPath $_ -PathType Leaf } | Select-Object -First 1
+          }
+          if (!$openssl) { throw 'OpenSSL not found in supported installation paths' }
+          if (!(Test-Path "C:\Program Files (x86)\Inno Setup 6\ISCC.exe")) {
+            choco install innosetup --yes --no-progress
+            if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          }
+          if ($env:OPENSSL_CONF -and !(Test-Path -LiteralPath $env:OPENSSL_CONF)) {
+            Remove-Item Env:OPENSSL_CONF
+            'OPENSSL_CONF=' | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
+          }
           "OD_OPENSSL_PATH=$openssl" | Out-File -FilePath $env:GITHUB_ENV -Encoding utf8 -Append
           & $openssl version
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          & $openssl cms -help
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
       - name: Install OpenSSL (macOS)
         if: runner.os == 'macOS'
         run: |
@@ -121,8 +141,8 @@ jobs:
           fi
           git init --object-format="$(if [ "${#GITHUB_SHA}" = 64 ]; then echo sha256; else echo sha1; fi)" source
           git -C source remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
-          git -C source fetch --depth=1 origin "$GITHUB_SHA"
+          git -C source fetch --depth=1 origin "$GITHUB_REF"
           test "$(git -C source rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           git -C source archive --format=zip --prefix=pdf-studio-5.1.0/ -o "$PWD/release-assets/OD-PDF-Studio-5.1.0-source.zip" FETCH_HEAD
           (cd release-assets && sha256sum -- *.exe *.zip *.dmg > SHA256SUMS)
-          gh release create "$tag" release-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "ÖMER DOĞU PDF & E-İmza Studio 5.1.0 RC1" --notes "Native Windows and macOS build candidates. Automated regression and smoke tests passed in CI. Not Authenticode-signed or Apple-notarized; real AKIS hardware, Imzager interoperability, and legal conformity remain unverified. GPLv3 and third-party licensing notices apply; corresponding source included."
+          gh release create "$tag" release-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "ÖMER DOĞU PDF & E-İmza Studio 5.1.0 RC1" --notes "Native Windows and macOS build candidates. Automated regression and smoke tests passed in CI. Draft pending third-party corresponding-source and license review before public distribution. Not Authenticode-signed or Apple-notarized; real AKIS hardware, Imzager interoperability, and legal conformity remain unverified. GPLv3 and third-party licensing notices apply; corresponding source included."
