@@ -11,5 +11,10 @@
 | 4.0.0 | İçerik editörü ve AKİS adaptörü |
 | 5.0.0 | İçerik ve kart imzalama düzeltmeleri |
 | 5.0.1 | SigningCertificateV2 issuerSerial uyumluluk düzeltmesi |
+| 5.1.0 | Tam kaynak kodu, platforma özgü sürücü/OpenSSL keşfi, Windows/macOS native derleme adayları ve kurumsal belgeler |
 
 Bu kayıt, sürüm arşivlerinin gelişim geçmişini açıklamaktadır; GitHub Releases yüklemesinin tamamlandığını göstermez. Eski sürümler tarihsel amaçlıdır. Gerçek İmzager kabul testi, EYP üretimi ve 5070 uygunluk doğrulaması henüz tamamlanmamıştır.
+
+## 5.1.0 kaynak yayını
+
+5.1.0 kaynakları `main` ve `release/5.1.0` dallarında yayımlanmıştır. [README](README.md), [kaynaklar](src/), [testler](tests/), [paketleme](packaging/) ve [kabul planı](docs/RELEASE-CHECKLIST.md) erişilebilir. Bu kaynak yayını kararlı veya mevzuatça sertifikalı bir binary yayını değildir. İlk native derleme [checkout aşamasında başarısız olmuştur](https://github.com/dogu-omer/PDF-Edit-Renable-Signture-and-Add-Delete-/actions/runs/49159401563). [Düzeltilmiş iş akışı](https://github.com/dogu-omer/PDF-Edit-Renable-Signture-and-Add-Delete-/actions/runs/49159519033) yeniden tetiklendi; sonuçlar Actions üzerinden izlenmelidir. Windows/macOS donanım ve mevzuat kabulü açık kalmaktadır.
