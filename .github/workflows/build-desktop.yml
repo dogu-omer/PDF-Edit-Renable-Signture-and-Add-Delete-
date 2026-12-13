@@ -185,8 +185,8 @@ jobs:
             apt-get install -y --no-install-recommends ./dist/pdf-birlestirici_5.1.0-3_all.deb
             dpkg-query -W pdf-birlestirici
             xvfb-run -a pdf-studio --smoke-test
-            xvfb-run -a /usr/bin/python3 tests/gui_smoke.py
-            xvfb-run -a /usr/bin/python3 tests/gui_v5.py
+            PYTHONPATH=.:src xvfb-run -a /usr/bin/python3 tests/gui_smoke.py
+            PYTHONPATH=.:src xvfb-run -a /usr/bin/python3 tests/gui_v5.py
             dpkg-deb --info dist/pdf-birlestirici_5.1.0-3_all.deb
             (cd dist && sha256sum --check SHA256SUMS)
           '
