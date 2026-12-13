@@ -1,6 +1,6 @@
 pypdf>=5.4,<7
 reportlab>=4,<5
-cryptography>=44,<48
+cryptography>=48,<49
 Pillow>=10
 PyMuPDF>=1.26,<2
 
