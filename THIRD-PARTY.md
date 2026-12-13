@@ -1,0 +1,5 @@
+# Third-party licensing and distribution review
+
+Project source: GPL-3.0-only. PyMuPDF/MuPDF is AGPL-3.0 or commercial; GPLv3/AGPLv3 combination is subject to section 13 and corresponding-source obligations. See https://pymupdf.readthedocs.io/en/latest/about.html and https://www.gnu.org/licenses/agpl-3.0.html. Before public binary redistribution, the publisher must inventory exact versions, include notices/licenses, provide corresponding source for applicable GPL/AGPL components and satisfy all redistribution terms, or secure appropriate commercial licenses. Native build candidates are not approved production releases.
+
+Other dependencies: pypdf, ReportLab, Pillow, cryptography, asn1crypto, python-pkcs11, optional pyHanko and PyInstaller. Consult their actual installed license files and upstream source. OpenSSL and vendor AKİS middleware are external prerequisites, not redistributed by this project. The company name in version metadata is not a code-signing certificate. No vendor endorsement implied.

@@ -221,3 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# PDF Studio build and sensitive local material
+*.py[cod]
+.venv/
+*.p12
+*.pfx
+*.key
+*.pem
+*.gpg
+*.asc
+*.p7s
+*.p7m
+*.pdf
+native-build/
+native-dist/
+*.cer
+*.crt
+*.der
+*.p7c
+settings.json
+trust-roots.pem

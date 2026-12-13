@@ -1,0 +1,11 @@
+[Desktop Entry]
+Type=Application
+Name=ÖMER DOĞU PDF & E-İmza Studio
+Name[tr]=PDF Birleştirme, Ayırma, İmzalama ve Düzenleme Programı
+GenericName=PDF Studio
+Comment=Ömer DOĞU Bilişim Müh. Yazılım AI Danışmanlık Hizmetleri
+Exec=pdf-studio
+Icon=com.omerdogu.pdfstudio
+Terminal=false
+Categories=Office;Utility;
+Keywords=PDF;Birleştirme;Ayırma;İmza;Düzenleme;CAdES;PAdES;

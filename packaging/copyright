@@ -1,0 +1,9 @@
+Format: https://www.debian.org/doc/packaging-manuals/copyright-format/1.0/
+Upstream-Name: OD PDF & E-İmza Studio
+Source: https://github.com/dogu-omer
+
+Files: *
+Copyright: 2026 Ömer DOĞU Bilişim Müh. Yazılım AI Danışmanlık Hizmetleri
+License: GPL-3.0-only
+ This software is distributed under the GNU General Public License, version 3.
+ On Debian systems, the full license is in /usr/share/common-licenses/GPL-3.

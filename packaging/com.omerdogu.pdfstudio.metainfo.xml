@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>com.omerdogu.pdfstudio</id>
+  <pkgname>pdf-birlestirici</pkgname>
+  <metadata_license>FSFAP</metadata_license>
+  <project_license>GPL-3.0-only</project_license>
+  <developer_name>Ömer DOĞU Bilişim Müh. Yazılım AI Danışmanlık Hizmetleri</developer_name>
+  <name>ÖMER DOĞU PDF &amp; E-İmza Studio</name>
+  <name xml:lang="tr">ÖMER DOĞU PDF Birleştirme, Ayırma, İmzalama ve Düzenleme Programı</name>
+  <summary>Local PDF editing and cryptographic document signing</summary>
+  <summary xml:lang="tr">Yerel PDF düzenleme ve kriptografik belge imzalama</summary>
+  <developer id="com.omerdogu"><name>Ömer DOĞU Bilişim Müh. Yazılım AI Danışmanlık Hizmetleri</name></developer>
+  <description>
+    <p>Edit PDF text and images by selecting a region; merge, split, reorder, rotate and preview PDF pages. Add visual signature images, create detached CAdES-BES signatures and experimental embedded PDF signatures with PKCS#12 credentials. Includes local test identity generation and cryptographic integrity checks. Not a qualified signature or full validation service.</p>
+    <p xml:lang="tr">PDF metin ve resimlerini düzenleyin; PDF sayfalarını birleştirin, ayırın, sıralayın, döndürün ve önizleyin. Görsel imza ekleyin; PKCS#12 ile CAdES-BES ve deneysel PDF imzası oluşturun. Yerel kimlik üretimi ve bütünlük kontrolü içerir. Nitelikli elektronik imza veya tam doğrulama hizmeti değildir.</p>
+  </description>
+  <launchable type="desktop-id">com.omerdogu.pdfstudio.desktop</launchable>
+  <provides><binary>pdf-studio</binary></provides>
+  <url type="homepage">https://github.com/dogu-omer</url>
+  <releases><release version="5.1.0" date="2026-12-13"><description><p>Cross-platform candidate with shared issuerSerial-aware signing and middleware discovery.</p></description></release></releases>
+  <content_rating type="oars-1.1"/>
+</component>
