@@ -18,3 +18,9 @@ Bu kayıt, sürüm arşivlerinin gelişim geçmişini açıklamaktadır; GitHub 
 ## 5.1.0 kaynak yayını
 
 5.1.0 kaynakları `main` ve `release/5.1.0` dallarında yayımlanmıştır. [README](README.md), [kaynaklar](src/), [testler](tests/), [paketleme](packaging/) ve [kabul planı](docs/RELEASE-CHECKLIST.md) erişilebilir. Bu kaynak yayını kararlı veya mevzuatça sertifikalı bir binary yayını değildir. İlk native derleme [checkout aşamasında başarısız olmuştur](https://github.com/dogu-omer/PDF-Edit-Renable-Signture-and-Add-Delete-/actions/runs/49159401563). [Düzeltilmiş iş akışı](https://github.com/dogu-omer/PDF-Edit-Renable-Signture-and-Add-Delete-/actions/runs/49159519033) yeniden tetiklendi; sonuçlar Actions üzerinden izlenmelidir. Windows/macOS donanım ve mevzuat kabulü açık kalmaktadır.
+
+### Native build corrections
+
+- Git SHA-256 checkout verified on all three native runners.
+- Fixed incompatible cryptography / pyHanko requirements and updated Windows OpenSSL path discovery.
+- Native build workflow runs regression and smoke tests and prepares a draft release only if all three jobs succeed. Public binary distribution requires third-party license and corresponding-source review. Hardware acceptance remains outstanding.

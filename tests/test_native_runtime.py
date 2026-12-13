@@ -16,6 +16,9 @@ class NativeTests(unittest.TestCase):
         p=akis_candidates('win32',{'WINDIR':'C:/Windows','ProgramFiles':'C:/Program Files'})
         self.assertTrue(any(str(x).replace('\\','/').endswith('System32/akisp11.dll') for x in p))
         self.assertFalse(any('SysWOW64' in str(x) for x in p))
+    def test_windows_current_openssl_directory(self):
+        from src.native_runtime import openssl_candidates
+        self.assertIn(Path('C:/Program Files') / 'OpenSSL/bin/openssl.exe', openssl_candidates('win32', {'ProgramFiles':'C:/Program Files'}))
     def test_apple_silicon_candidates(self):
         self.assertIn(Path('/opt/homebrew/opt/openssl@3/bin/openssl'), __import__('src.native_runtime',fromlist=['openssl_candidates']).openssl_candidates('darwin',{}))
     def test_fallback_to_path(self):
