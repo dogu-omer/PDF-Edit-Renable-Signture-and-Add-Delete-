@@ -85,6 +85,10 @@ jobs:
         run: python src/pdf_studio.py --smoke-test
       - name: Build and test native package
         run: python packaging/build_native.py
+      - name: Build, install-test and uninstall MSI (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: ./packaging/build-msi.ps1
       - uses: actions/upload-artifact@v4
         with:
           name: OD-PDF-Studio-5.1.0-${{ matrix.label }}-candidate
@@ -94,7 +98,7 @@ jobs:
 
   publish:
     name: Publish tested desktop release candidate
-    needs: native
+    needs: [native, debian]
     if: ${{ success() && github.ref == 'refs/heads/release/5.1.0' }}
     runs-on: ubuntu-latest
     permissions:
@@ -112,22 +116,23 @@ jobs:
         run: |
           set -euo pipefail
           mkdir release-assets
-          for label in windows-x64 macos-intel macos-arm64; do
+          for label in windows-x64 macos-intel macos-arm64 debian13; do
             dir="incoming/OD-PDF-Studio-5.1.0-${label}-candidate"
             (cd "$dir" && sha256sum --check SHA256SUMS)
             case "$label" in
-              windows-x64) compgen -G "$dir/*.exe" >/dev/null; compgen -G "$dir/*.zip" >/dev/null ;;
+              windows-x64) compgen -G "$dir/*.exe" >/dev/null; compgen -G "$dir/*.zip" >/dev/null; compgen -G "$dir/*.msi" >/dev/null ;;
+              debian13) compgen -G "$dir/*.deb" >/dev/null ;;
               *) compgen -G "$dir/*.dmg" >/dev/null ;;
             esac
             for file in "$dir"/*; do
-              case "$file" in *.exe|*.zip|*.dmg)
+              case "$file" in *.exe|*.zip|*.dmg|*.msi|*.deb)
                 target="release-assets/$(basename "$file")"
                 test ! -e "$target"
                 cp "$file" "$target" ;;
               esac
             done
           done
-          (cd release-assets && sha256sum -- *.exe *.zip *.dmg > SHA256SUMS)
+          (cd release-assets && sha256sum -- *.exe *.zip *.dmg *.msi *.deb > SHA256SUMS)
       - name: Attach corresponding source and publish immutable candidate
         shell: bash
         env:
@@ -144,5 +149,98 @@ jobs:
           git -C source fetch --depth=1 origin "$GITHUB_REF"
           test "$(git -C source rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
           git -C source archive --format=zip --prefix=pdf-studio-5.1.0/ -o "$PWD/release-assets/OD-PDF-Studio-5.1.0-source.zip" FETCH_HEAD
-          (cd release-assets && sha256sum -- *.exe *.zip *.dmg > SHA256SUMS)
+          (cd release-assets && sha256sum -- *.exe *.zip *.dmg *.msi *.deb > SHA256SUMS)
           gh release create "$tag" release-assets/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --draft --prerelease --title "ÖMER DOĞU PDF & E-İmza Studio 5.1.0 RC1" --notes "Native Windows and macOS build candidates. Automated regression and smoke tests passed in CI. Draft pending third-party corresponding-source and license review before public distribution. Not Authenticode-signed or Apple-notarized; real AKIS hardware, Imzager interoperability, and legal conformity remain unverified. GPLv3 and third-party licensing notices apply; corresponding source included."
+
+  debian:
+    name: Debian 13 package and installed application tests
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - name: Checkout exact source (SHA-1 / SHA-256 compatible)
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Unsupported Git object ID length" >&2; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - name: Build and test inside Debian 13
+        shell: bash
+        run: |
+          set -euo pipefail
+          docker run --rm -v "$PWD:/work" -w /work debian:13 bash -ec '
+            export DEBIAN_FRONTEND=noninteractive
+            apt-get update
+            apt-get install -y --no-install-recommends python3 python3-tk python3-pypdf python3-reportlab python3-pil python3-pil.imagetk python3-pymupdf python3-cryptography python3-pkcs11 python3-asn1crypto openssl poppler-utils xvfb xauth
+            /usr/bin/python3 -m unittest discover -s tests -v
+            bash packaging/build-deb.sh
+            apt-get install -y --no-install-recommends ./dist/pdf-birlestirici_5.1.0-3_all.deb
+            dpkg-query -W pdf-birlestirici
+            xvfb-run -a pdf-studio --smoke-test
+            xvfb-run -a /usr/bin/python3 tests/gui_smoke.py
+            xvfb-run -a /usr/bin/python3 tests/gui_v5.py
+            dpkg-deb --info dist/pdf-birlestirici_5.1.0-3_all.deb
+            (cd dist && sha256sum --check SHA256SUMS)
+          '
+      - uses: actions/upload-artifact@v4
+        with:
+          name: OD-PDF-Studio-5.1.0-debian13-candidate
+          path: |
+            dist/*.deb
+            dist/SHA256SUMS
+          if-no-files-found: error
+          retention-days: 90
+
+  publish-debian:
+    name: Publish Debian-only prerelease
+    needs: debian
+    if: ${{ success() && github.ref == 'refs/heads/release/5.1.0' }}
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    concurrency:
+      group: pdf-studio-debian-5.1.0
+      cancel-in-progress: false
+    steps:
+      - name: Checkout exact source (SHA-1 / SHA-256 compatible)
+        shell: bash
+        run: |
+          set -euo pipefail
+          case "${#GITHUB_SHA}" in
+            40) format=sha1 ;;
+            64) format=sha256 ;;
+            *) echo "Unsupported Git object ID length" >&2; exit 1 ;;
+          esac
+          git init --object-format="$format" .
+          git remote add origin "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY.git"
+          git fetch --no-tags --depth=1 origin "$GITHUB_REF"
+          test "$(git rev-parse FETCH_HEAD)" = "$GITHUB_SHA"
+          git checkout --detach FETCH_HEAD
+          test "$(git rev-parse HEAD)" = "$GITHUB_SHA"
+      - uses: actions/download-artifact@v4
+        with:
+          name: OD-PDF-Studio-5.1.0-debian13-candidate
+          path: release-debian
+      - name: Publish tested Debian package and exact source
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag=v5.1.0-debian-rc.1
+          if gh release view "$tag" --repo "$GITHUB_REPOSITORY" >/dev/null 2>&1; then
+            echo "Release already exists; no overwrite."
+            exit 0
+          fi
+          (cd release-debian && sha256sum --check SHA256SUMS)
+          git archive --format=zip --prefix=pdf-studio-5.1.0/ -o "$PWD/release-debian/OD-PDF-Studio-5.1.0-source.zip" HEAD
+          (cd release-debian && sha256sum -- *.deb *.zip > SHA256SUMS)
+          gh release create "$tag" release-debian/* --repo "$GITHUB_REPOSITORY" --target "$GITHUB_SHA" --prerelease --title "OD PDF Studio 5.1.0 Debian 13 RC1" --notes "Debian 13 package; dependencies are supplied separately by Debian. Regression and installed GUI smoke tests passed in CI. AKIS hardware, Imzager interoperability and 5070 legal conformity remain unverified."

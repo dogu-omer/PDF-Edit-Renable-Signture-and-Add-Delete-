@@ -2,7 +2,7 @@
 import unittest, tempfile, sys
 from pathlib import Path
 sys.path.insert(0,str(Path(__file__).resolve().parents[1]/'src'))
-import fitz
+import pymupdf as fitz
 from content_engine import edit, save_copy
 class ContentTests(unittest.TestCase):
  def setUp(self):

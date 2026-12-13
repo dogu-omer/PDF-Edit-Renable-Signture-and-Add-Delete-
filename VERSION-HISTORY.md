@@ -24,3 +24,7 @@ Bu kayıt, sürüm arşivlerinin gelişim geçmişini açıklamaktadır; GitHub 
 - Git SHA-256 checkout verified on all three native runners.
 - Fixed incompatible cryptography / pyHanko requirements and updated Windows OpenSSL path discovery.
 - Native build workflow runs regression and smoke tests and prepares a draft release only if all three jobs succeed. Public binary distribution requires third-party license and corresponding-source review. Hardware acceptance remains outstanding.
+
+### Windows MSI / Debian 13
+
+Added WiX MSI packaging, installation and removal tests, Debian 13 container regression and installed GUI tests, SHA-256 manifests, and Debian-only prerelease automation. Native public binary release remains gated on third-party license review. Build status is tracked by Actions; no claim of successful release until assets exist.

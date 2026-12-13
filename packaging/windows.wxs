@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs">
+  <Package Name="OD PDF &amp; E-Imza Studio" Version="5.1.0" Manufacturer="Ömer DOĞU Bilişim Müh. Yazılım AI Danışmanlık Hizmetleri" UpgradeCode="38EA4C59-F15F-4F81-8D7D-60D5256C791B" Scope="perMachine" Language="1033" Codepage="1254">
+    <MajorUpgrade DowngradeErrorMessage="A newer version is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+    <StandardDirectory Id="ProgramFiles64Folder">
+      <Directory Id="INSTALLFOLDER" Name="OD-PDF-Studio" />
+    </StandardDirectory>
+    <Feature Id="Main" Title="OD PDF Studio" Level="1">
+      <ComponentGroupRef Id="AppFiles" />
+    </Feature>
+  </Package>
+  <Fragment>
+    <ComponentGroup Id="AppFiles" Directory="INSTALLFOLDER">
+      <Files Include="!(bindpath.Payload)\**" />
+    </ComponentGroup>
+  </Fragment>
+</Wix>

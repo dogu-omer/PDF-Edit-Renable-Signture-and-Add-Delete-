@@ -6,11 +6,11 @@ chmod 755 "$root"
 install -d "$root/DEBIAN" "$root/usr/bin" "$root/usr/lib/pdf-birlestirici" "$root/usr/share/applications" "$root/usr/share/icons/hicolor/scalable/apps" "$root/usr/share/doc/pdf-birlestirici" "$root/usr/share/metainfo"
 cat > "$root/DEBIAN/control" <<'CONTROL'
 Package: pdf-birlestirici
-Version: 5.1.0-1
+Version: 5.1.0-3
 Section: utils
 Priority: optional
 Architecture: all
-Depends: python3 (>= 3.10), python3-tk, python3-pypdf (>= 5.4), python3-reportlab, python3-pil, python3-pymupdf (>= 1.26), python3-cryptography, python3-pkcs11, python3-asn1crypto, openssl (>= 3.0), poppler-utils
+Depends: python3 (>= 3.10), python3-tk, python3-pypdf (>= 5.4), python3-reportlab, python3-pil, python3-pil.imagetk, python3-pymupdf (>= 1.25.4), python3-cryptography, python3-pkcs11, python3-asn1crypto, openssl (>= 3.0), poppler-utils
 Recommends: pcscd, libccid, pcsc-tools, python3-venv
 Maintainer: Ömer DOĞU Bilişim Müh. Yazılım AI Danışmanlık Hizmetleri <211257472+dogu-omer@users.noreply.github.com>
 Homepage: https://github.com/dogu-omer
@@ -36,5 +36,5 @@ install -m 644 packaging/pdf-studio.svg "$root/usr/share/icons/hicolor/scalable/
 install -m 644 packaging/com.omerdogu.pdfstudio.metainfo.xml "$root/usr/share/metainfo/"
 install -m 644 README.md SECURITY.md LICENSE THIRD-PARTY.md packaging/copyright "$root/usr/share/doc/pdf-birlestirici/"
 mkdir -p dist
-dpkg-deb --root-owner-group --build "$root" dist/pdf-birlestirici_5.1.0-1_all.deb
-(cd dist; sha256sum pdf-birlestirici_5.1.0-1_all.deb > SHA256SUMS)
+dpkg-deb --root-owner-group --build "$root" dist/pdf-birlestirici_5.1.0-3_all.deb
+(cd dist; sha256sum pdf-birlestirici_5.1.0-3_all.deb > SHA256SUMS)

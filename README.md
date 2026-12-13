@@ -29,7 +29,7 @@ Yerel çalışan Türkçe PDF sayfa ve içerik düzenleyicisi ile kriptografik b
 
 ```bash
 sudo apt update
-sudo apt install ./dist/pdf-birlestirici_5.1.0-1_all.deb
+sudo apt install ./dist/pdf-birlestirici_5.1.0-3_all.deb
 pdf-studio
 pdf-studio --diagnose
 ```
@@ -112,3 +112,9 @@ Linux sonuçları için `TEST-RESULTS.md`; platform kabul ölçütleri için `do
 ## Lisans, güvenlik ve dağıtım
 
 GPL-3.0-only kaynak lisansı, `LICENSE`. [THIRD-PARTY.md](THIRD-PARTY.md) üçüncü taraf lisans/karşılık gelen kaynak değerlendirmesi; PyMuPDF AGPL/ticari lisanslıdır. [SECURITY.md](SECURITY.md) güvenlik. PIN, özel anahtar, kişisel sertifika, müşteri belgesi ve yerel ayarlar GitHub'a konulmamalıdır. Yayıncı metadata'sı kod imzalama sertifikası değildir. Her platformda imzalı yazılım dağıtımı ayrı süreçtir.
+
+## Windows MSI / Debian 13 paketleme
+
+- Windows x64: EXE (Inno Setup), portable ZIP, MSI (WiX 5.0.2; makine genelinde kurulum). EXE ve MSI alternatif kurulum biçimleridir; ikisini birlikte kurmayın.
+- Debian 13: `bash packaging/build-deb.sh` ile `dist/pdf-birlestirici_5.1.0-3_all.deb` oluşturulur; sistem paketleri kullanılır. GitHub Actions Debian 13 konteynerinde regresyon ve kurulu arayüz testlerini çalıştırır.
+- [Derleme sonuçları](../../actions) ve [Releases](../../releases): başarılı paketler ve SHA-256 dosyaları. Native paketlerin herkese açık yayınından önce üçüncü taraf lisans/kaynak yükümlülükleri incelenmelidir. Bu paketler AKİS/İmzager veya 5070 kabul belgesi değildir.

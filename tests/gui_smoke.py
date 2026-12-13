@@ -15,7 +15,7 @@ with tempfile.TemporaryDirectory() as td:
     app.crypto(); root.update(); assert any('Dijital imza ve doğrulama' in x.title() for x in root.winfo_children() if isinstance(x,tk.Toplevel))
     root.destroy(); print('GUI smoke: OK')
 with tempfile.TemporaryDirectory() as td:
-    import fitz
+    import pymupdf as fitz
     from content_ui import ContentEditor
     from card_ui import CardPanel
     p=Path(td)/'content.pdf'; d=fitz.open(); q=d.new_page(); q.insert_text((30,50),'TEST');d.save(p);d.close()
