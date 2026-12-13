@@ -182,10 +182,12 @@ jobs:
             apt-get install -y --no-install-recommends python3 python3-tk python3-pypdf python3-reportlab python3-pil python3-pil.imagetk python3-pymupdf python3-cryptography python3-pkcs11 python3-asn1crypto openssl poppler-utils xvfb xauth
             /usr/bin/python3 -m unittest discover -s tests -v
             bash packaging/build-deb.sh
-            apt-get install -y --no-install-recommends ./dist/pdf-birlestirici_5.1.0-2_all.deb
+            apt-get install -y --no-install-recommends ./dist/pdf-birlestirici_5.1.0-3_all.deb
             dpkg-query -W pdf-birlestirici
             xvfb-run -a pdf-studio --smoke-test
-            dpkg-deb --info dist/pdf-birlestirici_5.1.0-2_all.deb
+            xvfb-run -a /usr/bin/python3 tests/gui_smoke.py
+            xvfb-run -a /usr/bin/python3 tests/gui_v5.py
+            dpkg-deb --info dist/pdf-birlestirici_5.1.0-3_all.deb
             (cd dist && sha256sum --check SHA256SUMS)
           '
       - uses: actions/upload-artifact@v4
